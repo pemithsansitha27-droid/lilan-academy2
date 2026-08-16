@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Lilan Sports Academy | Wushu & Sanda Training</title>
+  <meta name="title" content="Lilan Sports Academy | Wushu & Sanda Training" />
+  <meta name="description" content="Lilan Sports Academy is Sri Lanka's elite Wushu and Sanda martial arts institution, led by Master Leel Dharmapriya, Former National Coach of the Sri Lanka Wushu Federation." />
+  <meta name="keywords" content="Wushu Sri Lanka, Sanda Combat, Martial Arts Academy, Leel Dharmapriya, Taolu, Kung Fu, Self Defense, Health Qigong, Youth Athletics" />
+  <meta name="author" content="Lilan Sports Academy" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lilansportsacademy.com/" />
+  <meta property="og:title" content="Lilan Sports Academy | Wushu & Sanda Training" />
+  <meta property="og:description" content="Train under Master Leel Dharmapriya. Elite Wushu Taolu, Sanda Combat Athletics, and traditional martial arts discipline." />
+  <meta property="og:image" content="https://lilansportsacademy.com/assets/og-preview.jpg" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/hero.css" />
+  <link rel="stylesheet" href="styles/wushu-sanda.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/gallery.css" />
+
+  <!-- Three.js CDN for 3D WebGL Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Watermark Glyphs -->
+  <div class="chinese-glyph" style="top: 15%; left: 3%; font-size: 26vw;">武</div>
+  <div class="chinese-glyph" style="top: 55%; right: 2%; font-size: 28vw;">德</div>
+  <div class="chinese-glyph" style="top: 85%; left: 4%; font-size: 24vw;">極</div>
+
+  <!-- ==========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================== -->
+  <header class="main-header" id="main-header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" id="nav-brand-logo">
+        <div class="brand-crest">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+            <path d="M2 17L12 22L22 17" />
+            <path d="M2 12L12 17L22 12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">LILAN</span>
+          <span class="brand-subtitle">SPORTS ACADEMY</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#coach" class="nav-link">Coach</a></li>
+          <li><a href="#wushu" class="nav-link">Wushu</a></li>
+          <li><a href="#sanda" class="nav-link">Sanda</a></li>
+          <li><a href="#programs" class="nav-link">Training</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#events" class="nav-link">Events</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Web Audio Toggle -->
+        <button class="audio-toggle-btn" id="navbar-audio-btn" title="Toggle Cinematic Sound" aria-label="Toggle Cinematic Sound">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+
+        <!-- Auth Pill / Portal Trigger -->
+        <div class="auth-status-pill trigger-login-modal" id="navbar-auth-pill">
+          <div class="auth-dot"></div>
+          <span id="nav-auth-btn-text">LOGIN</span>
+        </div>
+
+        <!-- Join CTA -->
+        <a href="#programs" class="btn btn-primary btn-sm trigger-register-program" data-program-title="General Academy Admission">
+          JOIN NOW
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open Navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO — CINEMATIC 3D INTRO
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <!-- 3D Three.js WebGL Canvas -->
+    <div class="hero-canvas-container">
+      <canvas id="hero-three-canvas"></canvas>
+    </div>
+
+    <!-- Atmospheric Overlays -->
+    <div class="hero-vignette"></div>
+    <div class="hero-laser-line"></div>
+
+    <!-- Sound Banner Hint -->
+    <div class="sound-banner-hint" id="sound-hint-banner">
+      <span>🔊 Click for Cinematic Martial Audio Experience</span>
+    </div>
+
+    <!-- Hero Central Content -->
+    <div class="hero-content">
+      <div class="hero-subhead-tag">
+        <span>AUTHENTIC WUSHU & SANDA COMBAT ATHLETICS</span>
+      </div>
+
+      <h1 class="hero-main-title">
+        LILAN
+        <span class="gold-accent">SPORTS ACADEMY</span>
+      </h1>
+
+      <div class="hero-tagline">
+        DISCIPLINE. POWER. PRECISION.
+      </div>
+
+      <p class="hero-description">
+        Train with purpose. Build unwavering discipline. Master the traditional art of Taolu and the explosive combat precision of Sanda under national pedigree.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#programs" class="btn btn-primary trigger-register-program" data-program-title="Academy Enrollment">
+          JOIN THE ACADEMY
+        </a>
+        <a href="#wushu" class="btn btn-glass">
+          EXPLORE WUSHU
+        </a>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="hero-stats-strip">
+        <div class="hero-stat-item">
+          <div class="hero-stat-number text-gradient-crimson">25+</div>
+          <div class="hero-stat-label">Years Lineage</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-number text-gradient-gold">50+</div>
+          <div class="hero-stat-label">National Medals</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-number text-gradient-silver">500+</div>
+          <div class="hero-stat-label">Disciples Trained</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-number text-gradient-crimson">100%</div>
+          <div class="hero-stat-label">Elite Standards</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator" onclick="document.getElementById('split-experience').scrollIntoView({behavior:'smooth'})">
+      <span class="scroll-text">DISCOVER</span>
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WUSHU VS SANDA INTERACTIVE SPLIT EXPERIENCE
+       ========================================================================== -->
+  <section class="split-experience-section" id="split-experience">
+    <!-- Wushu Side (Left) -->
+    <div class="split-pane pane-wushu" onclick="document.getElementById('wushu').scrollIntoView({behavior:'smooth'})">
+      <div class="pane-bg-glow"></div>
+      <div class="pane-content">
+        <span class="pane-tag">ELEGANCE • BALANCE • MASTERY</span>
+        <h2 class="pane-title text-gradient-gold">WUSHU</h2>
+        <p class="pane-desc">
+          The art of disciplined physical perfection. Choreographed forms (Taolu), high-velocity acrobatic aerials, and weapon mastery designed to forge supreme coordination and internal strength.
+        </p>
+        <div class="pane-attributes">
+          <span class="attribute-pill">TAOLU FORMS</span>
+          <span class="attribute-pill">AERIAL PRECISION</span>
+          <span class="attribute-pill">TRADITIONAL WEAPONRY</span>
+          <span class="attribute-pill">INTERNAL QI</span>
+        </div>
+        <a href="#wushu" class="btn btn-gold btn-sm">EXPLORE WUSHU MASTERY →</a>
+      </div>
+    </div>
+
+    <!-- Sanda Side (Right) -->
+    <div class="split-pane pane-sanda" onclick="document.getElementById('sanda').scrollIntoView({behavior:'smooth'})">
+      <div class="pane-bg-glow"></div>
+      <div class="pane-content">
+        <span class="pane-tag">POWER • COMBAT • LEI TAI</span>
+        <h2 class="pane-title text-gradient-crimson">SANDA</h2>
+        <p class="pane-desc">
+          Full-contact Chinese combat athletics. High-impact striking, lethal sweeps, rapid takedowns, and strategic ring control developed under regulated Olympic-level safety protocols.
+        </p>
+        <div class="pane-attributes">
+          <span class="attribute-pill">LEI TAI COMBAT</span>
+          <span class="attribute-pill">DYNAMIC TAKEDOWNS</span>
+          <span class="attribute-pill">FOOTWORK & DEFENSE</span>
+          <span class="attribute-pill">TACTICAL SPARRING</span>
+        </div>
+        <a href="#sanda" class="btn btn-primary btn-sm">EXPLORE SANDA COMBAT →</a>
+      </div>
+    </div>
+
+    <div class="pane-divider-vs">VS</div>
+  </section>
+
+  <!-- ==========================================================================
+       WUSHU MAIN SECTION
+       ========================================================================== -->
+  <section class="section-padding wushu-section" id="wushu">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag gold">ANCIENT ART • MODERN DISCIPLINE</div>
+        <h2 class="section-title text-gradient-gold">WUSHU TAOLU MASTERY</h2>
+        <p class="section-subtitle">
+          Wushu is a structured Chinese martial discipline combining rigorous kinetic technique, dynamic flexibility, balance, speed, and mental fortitude.
+        </p>
+      </div>
+
+      <div class="wushu-pillars-grid">
+        <div class="wushu-pillar-card glass-card">
+          <div class="wushu-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7L12 12L22 7L12 2Z"/></svg>
+          </div>
+          <h3 class="wushu-pillar-title">TAOLU FORMS</h3>
+          <p class="wushu-pillar-desc">
+            Standardized barehand and weapon routines (Changquan, Nanquan, Taijiquan) cultivating peak aesthetic precision, balance, and kinetic grace.
+          </p>
+          <ul class="wushu-features-list">
+            <li class="wushu-feature-item">High-speed sequential transitions</li>
+            <li class="wushu-feature-item">Deep stances & grounded power</li>
+            <li class="wushu-feature-item">Competitive scoring excellence</li>
+          </ul>
+        </div>
+
+        <div class="wushu-pillar-card glass-card">
+          <div class="wushu-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L15 8.5L22 9.2L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.2L9 8.5L12 2Z"/></svg>
+          </div>
+          <h3 class="wushu-pillar-title">TRADITIONAL WUSHU</h3>
+          <p class="wushu-pillar-desc">
+            Deep-rooted traditional kung fu principles, internal breath circulation (Qigong), and classical weapon forms passed down through authoritative lineage.
+          </p>
+          <ul class="wushu-features-list">
+            <li class="wushu-feature-item">Internal energy cultivation</li>
+            <li class="wushu-feature-item">Classical martial philosophy</li>
+            <li class="wushu-feature-item">Practical self-defense mechanics</li>
+          </ul>
+        </div>
+
+        <div class="wushu-pillar-card glass-card">
+          <div class="wushu-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/></svg>
+          </div>
+          <h3 class="wushu-pillar-title">MODERN WUSHU</h3>
+          <p class="wushu-pillar-desc">
+            Athletic performance training for international and national stage competition, focusing on explosive jump aerials, 720° rotations, and speed.
+          </p>
+          <ul class="wushu-features-list">
+            <li class="wushu-feature-item">Biomechanically optimized landings</li>
+            <li class="wushu-feature-item">Aerial jump kicks (Tengkong)</li>
+            <li class="wushu-feature-item">National delegation readiness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SANDA MAIN SECTION
+       ========================================================================== -->
+  <section class="section-padding sanda-section" id="sanda">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">COMBAT SPORT • LEI TAI ARENA</div>
+        <h2 class="section-title text-gradient-crimson">SANDA COMBAT ATHLETICS</h2>
+        <p class="section-subtitle">
+          Sanda (Chinese kickboxing) is an intense, non-graphic combat sport governed by strict rules, combining explosive striking, defensive timing, and rapid takedowns.
+        </p>
+      </div>
+
+      <div class="sanda-combat-grid">
+        <div class="sanda-card glass-card">
+          <div class="sanda-number">01</div>
+          <h3 class="sanda-card-title">FOOTWORK & ANGLES</h3>
+          <p class="sanda-card-desc">
+            Rapid lateral evasion, distance control, and tactical positioning on the Lei Tai platform.
+          </p>
+        </div>
+
+        <div class="sanda-card glass-card">
+          <div class="sanda-number">02</div>
+          <h3 class="sanda-card-title">DEFENSE & PARRIES</h3>
+          <p class="sanda-card-desc">
+            Controlled parrying, slipping, check-kicking, and active defense against varied strikes.
+          </p>
+        </div>
+
+        <div class="sanda-card glass-card">
+          <div class="sanda-number">03</div>
+          <h3 class="sanda-card-title">CONDITIONING</h3>
+          <p class="sanda-card-desc">
+            High-output anaerobic endurance, rotational core power, and impact resilience.
+          </p>
+        </div>
+
+        <div class="sanda-card glass-card">
+          <div class="sanda-number">04</div>
+          <h3 class="sanda-card-title">TAKEDOWNS & THROWS</h3>
+          <p class="sanda-card-desc">
+            Fast leg catches, hip throws, sweep counters, and unbalancing mechanics.
+          </p>
+        </div>
+
+        <div class="sanda-card glass-card">
+          <div class="sanda-number">05</div>
+          <h3 class="sanda-card-title">CONTROLLED SPARRING</h3>
+          <p class="sanda-card-desc">
+            Fully supervised, padded technical sparring geared strictly towards athletic skill and safety.
+          </p>
+        </div>
+      </div>
+
+      <!-- Protocol & Safety Standards -->
+      <div class="leitai-protocol-box">
+        <div class="leitai-protocol-info">
+          <h3>LEI TAI SAFETY & DISCIPLINE</h3>
+          <p>
+            At Lilan Sports Academy, combat training is governed with absolute discipline. We emphasize technique over aggression, building athletes of high moral character.
+          </p>
+        </div>
+        <div class="protocol-checks">
+          <div class="protocol-check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            <span>Mandatory Certified Gear</span>
+          </div>
+          <div class="protocol-check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            <span>Certified Master Supervision</span>
+          </div>
+          <div class="protocol-check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            <span>Strict Weight-Class Protocols</span>
+          </div>
+          <div class="protocol-check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            <span>Anti-Violence Moral Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COACH SECTION — LEEL DHARMAPRIYA
+       ========================================================================= -->
+  <section class="section-padding" id="coach" style="background: var(--bg-deep);">
+    <div class="container">
+      <div class="coach-grid">
+        <!-- Visual & Silhouette Card -->
+        <div class="coach-visual">
+          <div class="coach-frame">
+            <div class="coach-artistic-silhouette">
+              <div class="coach-avatar-crest">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <h3 style="font-size: 1.6rem; color: #fff; margin-bottom: 0.3rem;">LEEL DHARMAPRIYA</h3>
+              <p style="font-family: var(--font-tech); font-size: 0.85rem; color: var(--gold-wushu); letter-spacing: 0.15em;">HEAD COACH & MASTER</p>
+            </div>
+            <div class="coach-badge-overlay">
+              <span style="font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-muted);">CREDENTIAL</span>
+              <span style="font-family: var(--font-tech); font-size: 0.85rem; color: #fff; font-weight: 700;">FORMER NATIONAL COACH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coach Information -->
+        <div class="coach-info">
+          <div class="coach-role-tag">
+            <span>HEAD COACH & FOUNDER</span>
+          </div>
+          <h2 class="coach-name" id="coach-profile-name">LEEL DHARMAPRIYA</h2>
+          <p class="coach-bio" id="coach-profile-bio">
+            A decorated pillar of Sri Lankan martial arts, Master Leel Dharmapriya has dedicated his life to the disciplines of Wushu, Sanda, and Qigong. Having served as the former National Coach of the Sri Lanka Wushu Federation and currently presiding as President of the Sri Lanka Health Qigong Association, Coach Leel brings authoritative national pedigree and uncompromising discipline to every student at Lilan Sports Academy.
+          </p>
+
+          <ul class="coach-credentials-list" id="coach-profile-quals">
+            <li class="coach-cred-item">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 4.2L18.8 19H5.2L12 6.2z"/></svg>
+              <span>Former National Coach — Sri Lanka Wushu Federation</span>
+            </li>
+            <li class="coach-cred-item">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 4.2L18.8 19H5.2L12 6.2z"/></svg>
+              <span>President — Sri Lanka Health Qigong Association (SLHQA)</span>
+            </li>
+            <li class="coach-cred-item">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 4.2L18.8 19H5.2L12 6.2z"/></svg>
+              <span>Head Coach — Lilan Sports Academy (Mentoring National Champions)</span>
+            </li>
+          </ul>
+
+          <div class="coach-stats-row">
+            <div class="coach-stat-box">
+              <div class="coach-stat-num text-gradient-gold" id="coach-profile-exp">25+</div>
+              <div class="coach-stat-lbl">Years Mastery</div>
+            </div>
+            <div class="coach-stat-box">
+              <div class="coach-stat-num text-gradient-crimson">50+</div>
+              <div class="coach-stat-lbl">Champions Built</div>
+            </div>
+            <div class="coach-stat-box">
+              <div class="coach-stat-num text-gradient-silver">100%</div>
+              <div class="coach-stat-lbl">Verified Pedigree</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ACADEMY STORY — TIMELINE
+       ========================================================================== -->
+  <section class="section-padding" id="about" style="background: var(--bg-black);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">LINEAGE & HERITAGE</div>
+        <h2 class="section-title">THE LILAN STORY</h2>
+        <p class="section-subtitle">
+          Built on authentic tradition, disciplined rigor, and relentless athletic achievement in Sri Lanka.
+        </p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-phase">PHASE I — FOUNDATION</div>
+            <h3 class="timeline-title">The Inception of Excellence</h3>
+            <p class="timeline-desc">
+              Founded under the master guidance of Coach Leel Dharmapriya with a vision to bring authentic, high-caliber Chinese martial arts to Sri Lankan youth.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-phase">PHASE II — TRAINING RIGOR</div>
+            <h3 class="timeline-title">Standardized Curriculum</h3>
+            <p class="timeline-desc">
+              Implementation of structured international Taolu biomechanics, progressive belting examinations, and tactical Sanda sparring frameworks.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-phase">PHASE III — DEVELOPMENT</div>
+            <h3 class="timeline-title">National Recognition</h3>
+            <p class="timeline-desc">
+              Producing multi-time national medalists in both Taolu barehand/weapon categories and Sanda weight divisions at All-Island and National Championships.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-phase">PHASE IV — COMPETITION & FUTURE</div>
+            <h3 class="timeline-title">The Next Generation</h3>
+            <p class="timeline-desc">
+              Empowering hundreds of young athletes with physical resilience, anti-drug awareness, leadership character, and world-class athletic discipline.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VALUES — BUILT BY DISCIPLINE
+       ========================================================================== -->
+  <section class="section-padding" id="values" style="background: var(--bg-deep);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag gold">CORE MARTIAL CODE</div>
+        <h2 class="section-title text-gradient-gold">BUILT BY DISCIPLINE</h2>
+        <p class="section-subtitle">
+          Seven unyielding principles guiding every student who enters the training hall.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card glass-card">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2z"/></svg>
+          </div>
+          <h3 class="value-title">DISCIPLINE</h3>
+          <p class="value-desc">The unwavering commitment to execute daily training, self-control, and moral rectitude.</p>
+        </div>
+
+        <div class="value-card glass-card gold-border">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L15 8.5L22 9.2L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.2L9 8.5L12 2z"/></svg>
+          </div>
+          <h3 class="value-title">RESPECT</h3>
+          <p class="value-desc">Honoring the master, the academy, training partners, and the martial heritage.</p>
+        </div>
+
+        <div class="value-card glass-card">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+          </div>
+          <h3 class="value-title">FOCUS</h3>
+          <p class="value-desc">Laser precision and mental stillness amidst the chaos of combat and performance.</p>
+        </div>
+
+        <div class="value-card glass-card gold-border">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
+          </div>
+          <h3 class="value-title">PRECISION</h3>
+          <p class="value-desc">Every strike, stance, and aerial landed with microscopic accuracy and intent.</p>
+        </div>
+
+        <div class="value-card glass-card">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <h3 class="value-title">CONFIDENCE</h3>
+          <p class="value-desc">Quiet self-assurance forged through overcoming physical fatigue and adversity.</p>
+        </div>
+
+        <div class="value-card glass-card gold-border">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <h3 class="value-title">TEAMWORK</h3>
+          <p class="value-desc">Brotherhood and mutual support among disciples elevating the entire cohort.</p>
+        </div>
+
+        <div class="value-card glass-card">
+          <div class="value-icon-box">
+            <svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.05.5-9 4.77-9 9.95 0 5.52 4.48 10 10 10 2.45 0 4.69-.89 6.43-2.36l-2.14-1.79C14.86 18.52 13.51 19 12 19z"/></svg>
+          </div>
+          <h3 class="value-title">PERSEVERANCE</h3>
+          <p class="value-desc">Tenacity to rise after every fall, pushing past all physical and mental thresholds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TRAINING PROGRAMS SHOWCASE
+       ========================================================================== -->
+  <section class="section-padding" id="programs" style="background: var(--bg-black);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">ELITE CURRICULUM</div>
+        <h2 class="section-title">ACADEMY TRAINING PROGRAMS</h2>
+        <p class="section-subtitle">
+          Structured pathways engineered for beginners, youth champions, and competitive combat athletes.
+        </p>
+      </div>
+
+      <div class="programs-grid" id="public-programs-grid">
+        <!-- Dynamically rendered via REST API -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COMPETITIONS & ACHIEVEMENTS
+       ========================================================================== -->
+  <section class="section-padding" id="achievements" style="background: var(--bg-deep);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag gold">AUTHENTIC HONORS</div>
+        <h2 class="section-title text-gradient-gold">COMPETITION & ACHIEVEMENTS</h2>
+        <p class="section-subtitle">
+          Verified tournament victories and national podium honors earned by Lilan Sports Academy athletes.
+        </p>
+      </div>
+
+      <div class="achievements-grid" id="public-achievements-grid">
+        <!-- Dynamically rendered via REST API -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       EVENTS & WORKSHOPS
+       ========================================================================== -->
+  <section class="section-padding" id="events" style="background: var(--bg-black);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">ACADEMY SCHEDULE</div>
+        <h2 class="section-title">EVENTS & SEMINARS</h2>
+        <p class="section-subtitle">
+          Upcoming tactical sparring camps, rank examinations, and master workshops.
+        </p>
+      </div>
+
+      <div class="events-list" id="public-events-list">
+        <!-- Dynamically rendered via REST API -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FULLSCREEN MASONRY GALLERY
+       ========================================================================== -->
+  <section class="section-padding" id="gallery" style="background: var(--bg-deep);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag gold">VISUAL ARCHIVE</div>
+        <h2 class="section-title text-gradient-silver">ACADEMY IN ACTION</h2>
+        <p class="section-subtitle">
+          Authentic training moments, coach demonstrations, and championship honors.
+        </p>
+      </div>
+
+      <div class="gallery-filters" id="gallery-filters-container">
+        <!-- Rendered via galleryEngine.js -->
+      </div>
+
+      <div class="gallery-grid" id="gallery-masonry-grid">
+        <!-- Rendered via galleryEngine.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CINEMATIC VIDEO / JOURNEY SHOWCASE
+       ========================================================================== -->
+  <section class="section-padding" style="background: #020305; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container" style="text-align: center;">
+      <div class="section-tag">CINEMATIC EXPERIENCE</div>
+      <h2 class="section-title text-gradient-crimson" style="margin-bottom: 1rem;">WATCH THE JOURNEY</h2>
+      <p class="section-subtitle" style="margin-bottom: 2.5rem;">
+        Experience the energy, discipline, and uncompromising devotion that defines Lilan Sports Academy.
+      </p>
+
+      <div style="max-width: 900px; margin: 0 auto; background: radial-gradient(circle, #1c2232 0%, #080b10 100%); border: 1px solid var(--border-crimson); border-radius: 16px; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: var(--shadow-crimson);">
+        <button class="btn btn-primary btn-icon" id="journey-play-trigger" style="width: 76px; height: 76px; border-radius: 50%;" aria-label="Play Video">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+        <span style="font-family: var(--font-tech); font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-white); margin-top: 1.2rem; font-weight: 700;">ENGAGE CINEMATIC MODE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT & LOCATION
+       ========================================================================== -->
+  <section class="section-padding" id="contact" style="background: var(--bg-deep);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">CONNECT WITH THE ACADEMY</div>
+        <h2 class="section-title">CONTACT & LOCATION</h2>
+        <p class="section-subtitle">
+          Direct inquiries for student enrollment, coaching consultations, and seminar bookings.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info-panel">
+          <div class="contact-method-card glass-card">
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Direct Helpline / WhatsApp</div>
+              <div class="contact-method-value">+94 77 774 6061</div>
+            </div>
+          </div>
+
+          <div class="contact-method-card glass-card">
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Academy Headquarters</div>
+              <div class="contact-method-value">Sri Lanka (Official Training Complexes)</div>
+            </div>
+          </div>
+
+          <div class="contact-method-card glass-card">
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Official Inquiries</div>
+              <div class="contact-method-value">contact@lilansportsacademy.com</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-panel">
+          <form id="public-contact-form">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="name@domain.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+94 7X XXX XXXX" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject / Program of Interest</label>
+              <input type="text" name="subject" class="form-control" placeholder="e.g. Sanda Sparring Camp Inquiry" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Message</label>
+              <textarea name="message" class="form-control" placeholder="Write your message or question for Master Leel Dharmapriya..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              DISPATCH INQUIRY
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER & WATERMARK
+       ========================================================================== -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="brand-crest">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7L12 12L22 7L12 2Z"/><path d="M2 17L12 22L22 17"/><path d="M2 12L12 17L22 12"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">LILAN</span>
+              <span class="brand-subtitle">SPORTS ACADEMY</span>
+            </div>
+          </div>
+          <p>
+            Sri Lanka's leading institute for elite Wushu Taolu and Sanda combat athletics. Building champions of character, discipline, and supreme martial precision.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Disciplines</h4>
+          <ul class="footer-links">
+            <li><a href="#wushu">Taolu Forms</a></li>
+            <li><a href="#sanda">Sanda Combat</a></li>
+            <li><a href="#wushu">Traditional Wushu</a></li>
+            <li><a href="#programs">Youth Athletics</a></li>
+            <li><a href="#programs">Conditioning</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Academy</h4>
+          <ul class="footer-links">
+            <li><a href="#coach">Coach Leel Dharmapriya</a></li>
+            <li><a href="#about">The Lilan Story</a></li>
+            <li><a href="#achievements">Hall of Fame</a></li>
+            <li><a href="#events">Seminars & Camps</a></li>
+            <li><a href="#gallery">Visual Archive</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Official Contact</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-white);">
+            <strong>Phone:</strong> +94 77 774 6061
+          </p>
+          <p style="font-size: 0.9rem; margin-bottom: 1.2rem;">
+            Sri Lanka
+          </p>
+          <button class="btn btn-glass btn-sm trigger-login-modal">
+            STUDENT / ADMIN PORTAL
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright-text">
+          © 2026 LILAN SPORTS ACADEMY. ALL RIGHTS RESERVED.
+        </div>
+        <div class="developer-watermark">
+          Website crafted by <span>Pemith H4X</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL: STUDENT PROGRAM REGISTRATION
+       ========================================================================== -->
+  <div class="modal-overlay" id="registration-modal">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="close-reg-modal" aria-label="Close Modal">✕</button>
+      <div class="section-tag">OFFICIAL ENROLLMENT</div>
+      <h2 style="font-size: 1.6rem; margin-bottom: 0.5rem;">ACADEMY REGISTRATION</h2>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.8rem;">
+        Submit your official student registration application to Lilan Sports Academy.
+      </p>
+
+      <form id="academy-registration-form">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" name="fullName" class="form-control" placeholder="Student's full legal name" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" name="dob" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Number *</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+94 7X XXX XXXX" required />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" name="email" class="form-control" placeholder="name@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Program of Interest *</label>
+            <input type="text" name="program" class="form-control" value="Sanda Combat Athletics & Lei Tai Sparring" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Experience Level *</label>
+          <select name="experience" class="form-control" required>
+            <option value="Beginner (No prior martial arts experience)">Beginner (No prior martial arts experience)</option>
+            <option value="Novice (Under 1 year training)">Novice (Under 1 year training)</option>
+            <option value="Intermediate (1 - 3 years training)">Intermediate (1 - 3 years training)</option>
+            <option value="Advanced / Competitor (3+ years)">Advanced / Competitor (3+ years)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Emergency Contact (Name & Phone) *</label>
+          <input type="text" name="emergencyContact" class="form-control" placeholder="Guardian / Relative Name & Phone Number" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Additional Health / Athletic Goals</label>
+          <textarea name="additionalInfo" class="form-control" placeholder="Any medical conditions or specific goals (e.g. competitive tournament preparation)..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          SUBMIT APPLICATION
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: AUTHENTICATION (LOGIN, SIGNUP, RESET)
+       ========================================================================== -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <button class="modal-close-btn" id="close-auth-modal" aria-label="Close Modal">✕</button>
+      
+      <!-- Login Pane -->
+      <div class="auth-form-pane" id="auth-pane-login">
+        <div class="section-tag">SECURITY PORTAL</div>
+        <h2 style="font-size: 1.6rem; margin-bottom: 0.4rem;">ACADEMY LOGIN</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Access your student timetable or administrator control room.
+        </p>
+
+        <form id="auth-login-form">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="admin@lilanacademy.com or student@..." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.8rem;">
+            ENTER PORTAL
+          </button>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 1.4rem; font-family: var(--font-tech); font-size: 0.85rem;">
+          <a href="#" id="switch-to-register" style="color: var(--gold-wushu);">Create Disciple Account</a>
+          <a href="#" id="switch-to-reset" style="color: var(--text-muted);">Forgot Password?</a>
+        </div>
+      </div>
+
+      <!-- Email Verification Pane -->
+      <div class="auth-form-pane" id="auth-pane-verify" style="display: none;">
+        <div class="section-tag gold">EMAIL VERIFICATION</div>
+        <h2 style="font-size: 1.6rem; margin-bottom: 0.4rem;">CONFIRM SIGN-IN</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          A six-digit code was sent to <strong id="verification-email"></strong>. It expires after 10 minutes.
+        </p>
+        <form id="auth-verify-form">
+          <div class="form-group">
+            <label class="form-label">Verification Code</label>
+            <input type="text" id="verification-code" class="form-control" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.8rem;">VERIFY &amp; ENTER PORTAL</button>
+        </form>
+        <div style="text-align: center; margin-top: 1.4rem; font-family: var(--font-tech); font-size: 0.85rem;">
+          <a href="#" id="switch-verify-login" style="color: var(--text-muted);">← Use a different account</a>
+        </div>
+      </div>
+
+      <!-- Register Pane -->
+      <div class="auth-form-pane" id="auth-pane-register" style="display: none;">
+        <div class="section-tag gold">NEW DISCIPLE</div>
+        <h2 style="font-size: 1.6rem; margin-bottom: 0.4rem;">CREATE ACCOUNT</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Join the official Lilan Sports Academy digital network.
+        </p>
+
+        <form id="auth-register-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="name@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="+94 7X XXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Create Password (Min 6 chars)</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.8rem;">
+            JOIN ACADEMY
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.4rem; font-family: var(--font-tech); font-size: 0.85rem;">
+          <a href="#" id="switch-to-login" style="color: var(--crimson-sanda);">Already have an account? Login</a>
+        </div>
+      </div>
+
+      <!-- Password Reset Pane -->
+      <div class="auth-form-pane" id="auth-pane-reset" style="display: none;">
+        <div class="section-tag">PASSWORD RECOVERY</div>
+        <h2 style="font-size: 1.6rem; margin-bottom: 0.4rem;">RESET PASSWORD</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Enter your registered email to receive an authorization code.
+        </p>
+
+        <form id="auth-reset-form">
+          <div class="form-group">
+            <label class="form-label">Registered Email</label>
+            <input type="email" id="reset-email" class="form-control" placeholder="name@email.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.8rem;">
+            DISPATCH CODE
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.4rem; font-family: var(--font-tech); font-size: 0.85rem;">
+          <a href="#" id="switch-back-login" style="color: var(--text-muted);">← Return to Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VIEW: STUDENT PORTAL ("MY LILAN")
+       ========================================================================== -->
+  <div class="portal-view-container" id="student-portal-view">
+    <div class="container">
+      <div class="dashboard-topbar">
+        <div class="dashboard-user-greeting">
+          <h2>MY LILAN — DISCIPLE PORTAL</h2>
+          <p>Welcome back, <span id="student-display-name" style="color: var(--text-white); font-weight:700;">Student</span> (<span id="student-display-email"></span>)</p>
+        </div>
+        <div class="dashboard-actions-row">
+          <button class="btn btn-primary btn-sm trigger-register-program" data-program-title="New Program Enrollment">
+            ENROLL IN PROGRAM
+          </button>
+          <button class="btn btn-glass btn-sm" id="student-logout-btn">
+            LOGOUT
+          </button>
+          <button class="btn btn-glass btn-icon" id="close-student-portal" title="Back to Website">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="student-profile-header">
+        <div class="student-avatar-box" id="student-avatar-initial">S</div>
+        <div class="student-meta-details">
+          <h3>ACADEMY DISCIPLE PROFILE</h3>
+          <p>Status: <span class="status-badge approved">ACTIVE STUDENT</span> | Belt Rank: <strong style="color: var(--gold-wushu);">Novice Taolu / Sanda Division</strong></p>
+        </div>
+      </div>
+
+      <div class="student-dual-grid">
+        <div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 1.2rem;">Enrolled Program Applications</h3>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Program</th>
+                  <th>Experience</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                </tr>
+              </thead>
+              <tbody id="student-registrations-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size: 1.3rem; margin: 2rem 0 1.2rem;">Upcoming Academy Events</h3>
+          <div id="student-events-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 1.2rem;">Academy Official Notices</h3>
+          <div id="student-announcements-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VIEW: ADMIN COMMAND CENTER ("LILAN COMMAND CENTER")
+       ========================================================================== -->
+  <div class="portal-view-container" id="admin-command-view">
+    <div class="container">
+      <div class="dashboard-topbar">
+        <div class="dashboard-user-greeting">
+          <h2 style="color: var(--crimson-sanda);">LILAN COMMAND CENTER</h2>
+          <p>Master Administrator Control Room • Full Academy CMS</p>
+        </div>
+        <div class="dashboard-actions-row">
+          <button class="btn btn-glass btn-sm" id="admin-logout-btn">
+            LOGOUT ADMIN
+          </button>
+          <button class="btn btn-glass btn-icon" id="close-admin-command" title="Back to Website">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Metrics Row -->
+      <div class="dashboard-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">TOTAL STUDENTS</span>
+            <div class="metric-icon">🥋</div>
+          </div>
+          <div class="metric-value text-gradient-silver" id="stat-total-students">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">PENDING APPLICATIONS</span>
+            <div class="metric-icon">📋</div>
+          </div>
+          <div class="metric-value text-gradient-crimson" id="stat-pending-regs">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">APPROVED DISCIPLES</span>
+            <div class="metric-icon">✓</div>
+          </div>
+          <div class="metric-value text-gradient-gold" id="stat-approved-regs">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">ACTIVE PROGRAMS</span>
+            <div class="metric-icon">⚔</div>
+          </div>
+          <div class="metric-value text-gradient-silver" id="stat-active-progs">0</div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="dashboard-tabs">
+        <button class="dash-tab-btn admin-tab-btn active" data-tab="regs">Registrations</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="accounts">Student Accounts</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="programs">Programs CMS</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="events">Events CMS</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="achievements">Achievements CMS</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="announcements">Notices</button>
+        <button class="dash-tab-btn admin-tab-btn" data-tab="coach">Coach Profile</button>
+      </div>
+
+      <!-- Pane: Registrations -->
+      <div class="dash-tab-pane admin-pane active" id="admin-pane-regs">
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Contact</th>
+                <th>Program / Exp</th>
+                <th>Status</th>
+                <th>Emergency / Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-registrations-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane: Student Account Management -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-accounts">
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Manage student contact details and reset a password when needed. Passwords are securely stored and never displayed.</p>
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead><tr><th>Student</th><th>Email</th><th>Phone</th><th>Created</th><th>Action</th></tr></thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane: Programs -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-programs">
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Level</th>
+                  <th>Schedule</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-programs-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem;">Add New Training Program</h3>
+            <form id="admin-add-program-form">
+              <div class="form-group">
+                <label class="form-label">Program Title</label>
+                <input type="text" name="title" class="form-control" placeholder="e.g. Advanced Taolu Weaponry" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-control">
+                  <option value="WUSHU">WUSHU</option>
+                  <option value="SANDA">SANDA</option>
+                  <option value="TRADITIONAL">TRADITIONAL</option>
+                  <option value="YOUTH">YOUTH</option>
+                  <option value="FITNESS">FITNESS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Level</label>
+                <input type="text" name="level" class="form-control" placeholder="e.g. Intermediate to Elite" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Weekly Schedule</label>
+                <input type="text" name="schedule" class="form-control" placeholder="e.g. Tue & Thu: 5:00 PM" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Age Group</label>
+                <input type="text" name="ageGroup" class="form-control" placeholder="e.g. Ages 12+" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lead Coach</label>
+                <input type="text" name="coach" class="form-control" value="Master Leel Dharmapriya" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" placeholder="Curriculum details..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">PUBLISH PROGRAM</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane: Events -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-events">
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Date & Time</th>
+                  <th>Venue</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-events-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem;">Create Academy Event</h3>
+            <form id="admin-add-event-form">
+              <div class="form-group">
+                <label class="form-label">Event Title</label>
+                <input type="text" name="title" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date (YYYY-MM-DD)</label>
+                <input type="date" name="date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Time</label>
+                <input type="text" name="time" class="form-control" placeholder="09:00 AM - 01:00 PM" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Venue</label>
+                <input type="text" name="venue" class="form-control" placeholder="Lilan Academy Main Hall" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-control">
+                  <option value="SANDA">SANDA</option>
+                  <option value="WUSHU">WUSHU</option>
+                  <option value="EXAMINATION">EXAMINATION</option>
+                  <option value="WORKSHOP">WORKSHOP</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">CREATE EVENT</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane: Achievements -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-achievements">
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Competition</th>
+                  <th>Athlete</th>
+                  <th>Medal (Year)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-achievements-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem;">Record Medal / Achievement</h3>
+            <form id="admin-add-achievement-form">
+              <div class="form-group">
+                <label class="form-label">Competition Name</label>
+                <input type="text" name="competition" class="form-control" placeholder="National Wushu Championship" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Athlete / Team Name</label>
+                <input type="text" name="athlete" class="form-control" placeholder="Athlete Name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <input type="text" name="category" class="form-control" placeholder="Senior Sanda 65kg" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Medal Awarded</label>
+                <select name="medal" class="form-control">
+                  <option value="GOLD">GOLD</option>
+                  <option value="SILVER">SILVER</option>
+                  <option value="BRONZE">BRONZE</option>
+                  <option value="SPECIAL HONORS">SPECIAL HONORS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Year</label>
+                <input type="number" name="year" class="form-control" value="2026" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Position</label>
+                <input type="text" name="position" class="form-control" value="1st Place Champion" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">SAVE ACHIEVEMENT</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane: Announcements -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-announcements">
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem;">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Priority</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-announcements-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem;">Publish Notice</h3>
+            <form id="admin-add-announcement-form">
+              <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select name="priority" class="form-control">
+                  <option value="NORMAL">NORMAL</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="URGENT">URGENT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Content</label>
+                <textarea name="content" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">POST NOTICE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane: Coach Profile -->
+      <div class="dash-tab-pane admin-pane" id="admin-pane-coach">
+        <div class="glass-card" style="max-width: 700px;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 1.2rem;">Edit Coach Leel Dharmapriya Profile</h3>
+          <form id="admin-coach-form">
+            <div class="form-group">
+              <label class="form-label">Coach Name</label>
+              <input type="text" name="name" id="admin-coach-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Title</label>
+              <input type="text" name="title" id="admin-coach-title" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Experience</label>
+              <input type="text" name="experience_years" id="admin-coach-exp" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Biography</label>
+              <textarea name="bio" id="admin-coach-bio" class="form-control" style="min-height: 140px;" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Qualifications</label>
+              <input type="text" name="qualifications" id="admin-coach-quals" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Certifications</label>
+              <input type="text" name="certifications" id="admin-coach-certs" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%;">UPDATE COACH PROFILE</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: FULLSCREEN LIGHTBOX
+       ========================================================================== -->
+  <div class="lightbox-modal" id="gallery-lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close-btn" id="close-lightbox-btn" aria-label="Close Lightbox">✕</button>
+      <div class="lightbox-canvas-holder">
+        <canvas id="lightbox-render-canvas" width="1000" height="650" style="width:100%; display:block;"></canvas>
+      </div>
+      <div class="lightbox-info">
+        <span class="section-tag" id="lightbox-category" style="font-size:0.75rem; margin-bottom:0.4rem;">CATEGORY</span>
+        <h3 id="lightbox-title" style="font-size: 1.5rem; margin-bottom: 0.4rem;">Title</h3>
+        <p id="lightbox-desc" style="font-size: 0.95rem; color: var(--text-secondary);">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts/api.js"></script>
+  <script src="scripts/audioEngine.js"></script>
+  <script src="scripts/threeHero.js"></script>
+  <script src="scripts/splitExperience.js"></script>
+  <script src="scripts/galleryEngine.js"></script>
+  <script src="scripts/authManager.js"></script>
+  <script src="scripts/studentPortal.js"></script>
+  <script src="scripts/adminCenter.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
